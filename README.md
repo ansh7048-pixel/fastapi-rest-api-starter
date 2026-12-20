@@ -1,26 +1,32 @@
 # FastAPI REST API Starter - Practice Project
 
-> Practice / academic learning project. Built to learn backend API development; not production software.
+> Academic / practice project for learning backend API development. Not production software.
+
+## Overview
+A minimal FastAPI service with CRUD endpoints for items, built to practise REST design, validation and automatic API documentation.
 
 ## Problem
-Learning how to design clean REST endpoints, request validation and responses.
+Frontend and mobile apps need clean, validated APIs. This project explores how FastAPI and Pydantic enforce request/response shapes.
 
 ## Features
-- Health-check endpoint
-- In-memory CRUD for items (create, list, get, delete)
-- Pydantic request/response models
-- Automatic OpenAPI docs at /docs
+- Health-check endpoint (GET /health)
+- Create, list, get and delete items
+- Pydantic request/response models with validation errors
+- Automatic OpenAPI documentation at /docs
 
 ## Tech stack
 Python, FastAPI, Pydantic, Uvicorn
 
 ## Architecture
-Client -> FastAPI routes (main.py) -> Pydantic validation -> in-memory store. A database layer can replace the store later.
+Client -> FastAPI routes in main.py -> Pydantic validation -> in-memory store. The store is deliberately simple so a PostgreSQL/SQLAlchemy layer can replace it later.
 
-## Run locally
-pip install fastapi uvicorn, then: uvicorn main:app --reload
+## Setup
+1. Clone the repository and create a virtual environment.
+2. Install dependencies: pip install fastapi uvicorn
+3. Run: uvicorn main:app --reload
+4. Open http://127.0.0.1:8000/docs to try the endpoints.
 
 ## Future scope
-- PostgreSQL with SQLAlchemy
-- JWT authentication
-- Pagination, tests with pytest, Docker
+- PostgreSQL with SQLAlchemy and Alembic migrations
+- JWT authentication and role-based access
+- Pagination, pytest tests and Docker packaging
